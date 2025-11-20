@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    ports:
+      - '27017:27017'
+    volumes:
+      - ./mongo-data:/data/db
+
+  api:
+    build: ./src/api
+    ports:
+      - '8000:8000'
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/netwit
+      - PORT=8000
+      - ADMIN_API_KEY=supersecret
+      - DEFAULT_CREDIT_COST=1
+    depends_on:
+      - mongo
+
+  # optional: add redis/minio/clickhouse if needed for scaling

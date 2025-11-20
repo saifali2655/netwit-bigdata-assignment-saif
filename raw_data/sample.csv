@@ -1,0 +1,1 @@
+record_id,user_id,amount,currency,event_timestamp,normalized_field_x\n1,u1,100,INR,2025-11-18 12:00:00,alice\n2,u2,200,INR,2025-11-18 13:00:00,bob\n
